@@ -1,0 +1,13 @@
+.git
+.gitignore
+.env
+.venv
+__pycache__
+*.py[cod]
+.pytest_cache
+tests
+README.md
+DEMO.md
+schema.sql
+seed.sql
+queries.sql
