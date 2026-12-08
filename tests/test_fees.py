@@ -26,10 +26,12 @@ def test_fee_rate_boundary_around_two_dollars():
     assert calculate_fee("66.66") == Decimal("2.00")
     # 3% of 66.67 is 2.0001, which rounds to 2.00.
     assert calculate_fee("66.67") == Decimal("2.00")
-    # 66.666... is the exact point where 3% equals 2.00, but it has more than
-    # 2 decimals so the public function rejects it as an input format.
+    # 66.666... is the exact point where 3% equals 2.00. The public function
+    # rejects that as an input format because it has more than 2 decimals.
     with pytest.raises(ValueError, match="at most 2 decimal places"):
         calculate_fee("66.666")
+    # The rounding helper still proves the exact boundary rounds to 2.00.
+    assert round_money(Decimal("66.6666666666666667") * Decimal("0.03")) == Decimal("2.00")
 
 
 def test_rounding_uses_round_half_up():
